@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "info.cho"
-version = "2.6.4"
+version = "2.6.3"
 
 repositories {
     mavenCentral()
@@ -14,7 +14,7 @@ repositories {
 }
 
 dependencies {
-    compileOnlyApi("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnlyApi("io.papermc.paper:paper-api:26.2.build.+")
 }
 
 java {
