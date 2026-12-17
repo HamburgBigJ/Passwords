@@ -1,4 +1,4 @@
-version: "2.6.3"
+version: "2.6.4"
 debug: false
 # Password dose not supports PlaceholderAPI in messages.
 # Supported placeholders are: &player& -> Player Name

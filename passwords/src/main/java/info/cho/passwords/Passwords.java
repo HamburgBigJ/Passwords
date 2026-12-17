@@ -32,7 +32,7 @@ public class Passwords extends JavaPlugin {
     public static CustomGui customGui;
     public static CustomGuiHandler customGuiHandler;
     public static Placeholders placeholders;
-    public static String version = "2.6.3";
+    public static String version = "2.6.5";
 
     @Override
     public void onLoad() {
