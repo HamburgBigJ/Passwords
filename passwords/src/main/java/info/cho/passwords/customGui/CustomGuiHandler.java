@@ -18,7 +18,7 @@ import org.bukkit.inventory.Inventory;
 
 import java.util.Objects;
 
-public class CustomGuiHandler implements Listener {
+public class CustomGuiHandler implements Listener, info.cho.passwordsApi.CustomGuiHandler {
 
     private final CustomGui customGui;
     private PasswordsGui passwordsGui; // no new instance for every event for static variables in gui
