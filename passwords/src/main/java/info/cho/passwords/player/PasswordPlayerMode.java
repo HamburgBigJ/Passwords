@@ -63,7 +63,7 @@ public class PasswordPlayerMode extends PasswordsGui {
             }
 
             if (PasswordConfig.getBlockedPasswordList().contains(password.toString())) {
-                player.kick(Component.text("You have been blocked by this password", NamedTextColor.RED));
+                kickPlayer(player, Component.text("You have been blocked by this password", NamedTextColor.RED));
                 return;
             }
 

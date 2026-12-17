@@ -37,6 +37,24 @@ Passwords is an innovative and user-friendly plugin designed to enhance the secu
 - **Personalized Player Experience**  
   Allow players to secure their accounts, enhancing their gameplay experience.
 
+## Skript integration
+
+Install Skript alongside Passwords on Paper and restart the server. The integration
+targets Skript 2.15.3 and is disabled on Folia. Copy
+[example.sk](passwords/src/main/resources/behavior/example.sk) to
+`plugins/Skript/scripts/passwords.sk` and run `/sk reload passwords`.
+
+| Event | Values |
+| --- | --- |
+| `on passwords pin enter:` | `player`, `event-string`, `event-number` (1–9 in the built-in keypad) |
+| `on passwords login success:` | `player`, `event-string` |
+| `on passwords login fail:` | `player`, `event-string` |
+
+`event-string` contains the current `skript.behavior` from Passwords' config
+(default `Example`). It is a label for filtering events. Scripts are loaded by
+Skript. The last button event fires before the login result. Avoid logging
+button numbers, since the sequence reveals the PIN.
+
 ## Building a Passwords add-on
 
 Extract `passwords-api-2.6.3-maven.zip` into `passwords-repo/` next to your

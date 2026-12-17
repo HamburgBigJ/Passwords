@@ -123,6 +123,6 @@ public class PasswordConfig {
 
     // Skript
     public static String getSkiptBehaviour() {
-        return config().getString("skript.behavior");
+        return config().getString("skript.behavior", "Example");
     }
 }
