@@ -40,6 +40,7 @@ public class Passwords extends JavaPlugin {
         dataManager = new DataManager();
         customGui = new CustomGui();
         placeholders = new Placeholders();
+        PasswordsApi.initialize(this, dataManager, customGui, placeholders, () -> customGuiHandler);
         saveDefaultConfig();
     }
 

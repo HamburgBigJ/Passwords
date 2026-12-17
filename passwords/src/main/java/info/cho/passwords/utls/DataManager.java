@@ -9,7 +9,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
-public class DataManager {
+public class DataManager implements info.cho.passwordsApi.DataManager {
 
     private final File playerDataFolder;
     private final Map<UUID, FileConfiguration> configCache = new HashMap<>();

@@ -37,35 +37,46 @@ Passwords is an innovative and user-friendly plugin designed to enhance the secu
 - **Personalized Player Experience**  
   Allow players to secure their accounts, enhancing their gameplay experience.
 
-## Developer Resources
+## Building a Passwords add-on
 
-For developers interested in integrating or extending the Passwords plugin, Maven and Gradle setups are available:
+Extract `passwords-api-2.6.3-maven.zip` into `passwords-repo/` next to your
+add-on's `build.gradle.kts`. The directory should contain `info/cho/passwords-api/`.
+Use JDK 25 or newer. You can build without cloning Passwords.
 
-**Maven:**
+```kotlin
+repositories {
+    maven { url = uri("passwords-repo") }
+    mavenCentral()
+    maven("https://repo.papermc.io/repository/maven-public/")
+}
 
-```xml
-<dependency>
-    <groupId>cho.info</groupId>
-    <artifactId>passwords</artifactId>
-    <version>VERSION</version>
-</dependency>
-
-<repositories>
-    <repository>
-        <id>local-repo</id>
-        <url>file:/path/to/my-local-repo</url>
-    </repository>
-</repositories>
+dependencies {
+    compileOnly("info.cho:passwords-api:2.6.3")
+}
 ```
 
-**Gradle:**
+Install Passwords on the server alongside the add-on. Passwords supplies the
+API at runtime. In the add-on's `plugin.yml`, declare `depend: [Passwords]`.
+For `paper-plugin.yml`, use this dependency instead.
 
-```groovy
-implementation files("$projectDir/lib/passwords-VERSION.jar")
+```yaml
+dependencies:
+  server:
+    Passwords:
+      load: BEFORE
+      required: true
+      join-classpath: true
 ```
 
-Public API repository coming soon.
+For example, register a public `CustomPlaceholder` subclass in your add-on's
+`onEnable()` with `PasswordsApi.getPlaceholders().registerPlaceholder(ExampleName.class)`.
 
+### Packaging the API
+
+From the Passwords repository, run `./gradlew :passwords-api:apiRepositoryZip`
+and distribute the ZIP in `passwords-api/build/distributions/`. For development
+on the same machine, run `./gradlew :passwords-api:publishToMavenLocal` and
+replace the local directory repository above with `mavenLocal()`.
 
 ## License
 

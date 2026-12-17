@@ -2,8 +2,8 @@ package info.cho.passwordsApi.password.customgui;
 
 import info.cho.passwords.customGui.CustomGui;
 import info.cho.passwordsApi.password.PasswordConfig;
-import info.cho.passwords.Passwords;
-import info.cho.passwords.utls.DataManager;
+import info.cho.passwordsApi.PasswordsApi;
+import info.cho.passwordsApi.DataManager;
 import info.cho.passwords.utls.Messages;
 import info.cho.passwords.utls.PLog;
 import net.kyori.adventure.text.Component;
@@ -25,7 +25,7 @@ public abstract class PasswordsGui {
     private final DataManager dataManager;
 
     public PasswordsGui() {
-        this.dataManager = Passwords.instance.getDataManager();
+        this.dataManager = PasswordsApi.getDataManager();
     }
 
     /**
@@ -124,7 +124,7 @@ public abstract class PasswordsGui {
     public void removeStaffPermissions(Player player) {
         if (!PasswordConfig.isRemoveStaffPermissionsOnLogout()) return;
         for (String permission : PasswordConfig.getStaffPermissions()) {
-            player.addAttachment(Passwords.instance, permission, false);
+            player.addAttachment(PasswordsApi.getPlugin(), permission, false);
             PLog.debug("PermissionRemove: " + permission);
         }
     }
