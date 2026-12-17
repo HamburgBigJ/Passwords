@@ -20,9 +20,11 @@ repositories {
 val skriptVersion = providers.gradleProperty("sk_version").get()
 
 dependencies {
+    testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation(project(":passwords-api"))
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
-    implementation("com.github.SkriptLang:Skript:$skriptVersion")
+    compileOnly("com.github.SkriptLang:Skript:$skriptVersion")
 }
 
 // Paper loads the plugin from a single JAR.
@@ -35,7 +37,7 @@ tasks.runServer {
     downloadPlugins {
         modrinth("skript", skriptVersion)
     }
-    minecraftVersion("26.2")
+    minecraftVersion("26.3")
 }
 
 runPaper.folia.registerTask()
@@ -60,4 +62,12 @@ tasks.processResources {
     filesMatching("paper-plugin.yml") {
         expand(props)
     }
+}
+
+configurations.testImplementation {
+    extendsFrom(configurations.compileOnly.get())
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

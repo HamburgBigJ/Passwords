@@ -134,10 +134,12 @@ public abstract class PasswordsGui {
      * @param player Player
      */
     public void kickPlayer(Player player) {
-        player.kick(Component.text(
-                PasswordConfig.getFailMessage()
-        ).color(NamedTextColor.RED));
+        kickPlayer(player, Component.text(PasswordConfig.getFailMessage(), NamedTextColor.RED));
+    }
+
+    protected void kickPlayer(Player player, Component reason) {
         CustomGui.EventPasswordFail(player);
+        player.kick(reason);
     }
 
     /**

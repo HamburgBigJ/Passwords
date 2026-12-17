@@ -64,11 +64,14 @@ public class Passwords extends JavaPlugin {
             PlayerInventorySave.savePlayerInventory();
         }
 
-        // Skript
-        if (Bukkit.getPluginManager().isPluginEnabled("Skript") & !isFolia()) {
-            // Init and entry
-            // new SkriptModule();
-            // SkriptModule.INSTANCE.initSkriptModule(); next update
+        if (!isFolia() && Bukkit.getPluginManager().isPluginEnabled("Skript")) {
+            try {
+                SkriptModule.register();
+                PLog.info("Registered Passwords events for Skript.");
+            } catch (LinkageError | RuntimeException error) {
+                getLogger().log(java.util.logging.Level.WARNING,
+                        "Could not register Passwords events. Check the installed Skript version.", error);
+            }
         }
 
         PasswordsApi.getCustomGuiHandler().updateCurrentMode();
