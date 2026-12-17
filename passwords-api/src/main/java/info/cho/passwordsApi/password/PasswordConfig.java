@@ -1,6 +1,6 @@
 package info.cho.passwordsApi.password;
 
-import info.cho.passwords.Passwords;
+import info.cho.passwordsApi.PasswordsApi;
 import org.bukkit.configuration.file.FileConfiguration;
 
 import java.util.List;
@@ -8,7 +8,7 @@ import java.util.List;
 public class PasswordConfig {
 
     private static FileConfiguration config() {
-        return Passwords.instance.getConfig();
+        return PasswordsApi.getPlugin().getConfig();
     }
 
     // General Settings
@@ -123,6 +123,6 @@ public class PasswordConfig {
 
     // Skript
     public static String getSkiptBehaviour() {
-        return config().getString("skript.behavior");
+        return config().getString("skript.behavior", "Example");
     }
 }

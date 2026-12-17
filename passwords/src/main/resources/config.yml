@@ -1,4 +1,4 @@
-version: "2.6.3"
+version: "2.6.4"
 debug: false
 # Password dose not supports PlaceholderAPI in messages.
 # Supported placeholders are: &player& -> Player Name
@@ -62,8 +62,8 @@ server:
     - xxx
     - xxx
 
-# Currently Under development not working !!!!
+# Optional Skript integration (Paper only)
 # Not working on Folia
 skript:
-  # Executest the event for Example
+  # Available as event-string in all three Passwords events.
   behavior: "Example"

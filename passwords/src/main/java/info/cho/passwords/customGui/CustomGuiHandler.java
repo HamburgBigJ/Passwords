@@ -18,7 +18,7 @@ import org.bukkit.inventory.Inventory;
 
 import java.util.Objects;
 
-public class CustomGuiHandler implements Listener {
+public class CustomGuiHandler implements Listener, info.cho.passwordsApi.CustomGuiHandler {
 
     private final CustomGui customGui;
     private PasswordsGui passwordsGui; // no new instance for every event for static variables in gui
@@ -79,16 +79,16 @@ public class CustomGuiHandler implements Listener {
         }
 
 
-        DataManager dataManager = Passwords.instance.getDataManager();
-        PLog.debug("Player login test");
-        if ((boolean) dataManager.getPlayerValue((Player) event.getWhoClicked(), "isLogin")) {
-            PLog.debug("Player is already logged in");
+        event.setCancelled(true);
+        if (!(event.getWhoClicked() instanceof Player player)
+                || event.getRawSlot() < 0 || event.getRawSlot() >= event.getView().getTopInventory().getSize()
+                || event.getCurrentItem() == null
+                || Boolean.TRUE.equals(Passwords.instance.getDataManager().getPlayerValue(player, "isLogin"))) {
+            return;
         }
 
+        CustomGui.EventPasswordClick(player, event.getSlot());
         passwordsGui.interactGui(event);
-        event.setCancelled(true);
-
-        CustomGui.EventPasswordClick((Player) event.getWhoClicked(), event.getSlot());
 
         PLog.debug("onGuiInteract end");
 
@@ -100,6 +100,9 @@ public class CustomGuiHandler implements Listener {
 
 
 
+        if (event.getReason() == InventoryCloseEvent.Reason.DISCONNECT) {
+            return;
+        }
         passwordsGui.closeGui(event);
 
         if (PasswordConfig.invulnerableOnLogin()) {

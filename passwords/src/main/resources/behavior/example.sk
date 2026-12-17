@@ -1,23 +1,13 @@
-# plugins/Skript/scripts/passwords.sk
-
+# Copy to plugins/Skript/scripts/passwords.sk
+# Match skript.behavior in Passwords/config.yml.
 on passwords pin enter:
-    send "You clicked number %event-number%" to player
+    if event-string is "Example":
+        send action bar "Button pressed" to player
 
 on passwords login success:
-    send "&aCorrect password!" to player
+    if event-string is "Example":
+        send "&aLogin successful!" to player
 
 on passwords login fail:
-    send "&cWrong password!" to player
-
-
-on passwords pin enter:
-    if event-string is "TestBehavior":
-        send "PIN button: %event-number%" to player
-
-on passwords login success:
-    if event-string is "TestBehavior":
-        send "&aLogin success!" to player
-
-on passwords login fail:
-    if event-string is "TestBehavior":
-        kick player due to "&cWrong password!"
+    if event-string is "Example":
+        send "Passwords login failed for %player%" to console
