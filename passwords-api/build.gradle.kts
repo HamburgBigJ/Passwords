@@ -14,7 +14,7 @@ repositories {
 }
 
 dependencies {
-    compileOnlyApi("io.papermc.paper:paper-api:26.2.build.+")
+    compileOnlyApi("io.papermc.paper:paper-api:26.3.build.+")
 }
 
 java {
