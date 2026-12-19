@@ -20,7 +20,7 @@ repositories {
 val skriptVersion = providers.gradleProperty("sk_version").get()
 
 dependencies {
-    testImplementation("org.junit.jupiter:junit-jupiter:5.14.5")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation(project(":passwords-api"))
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
